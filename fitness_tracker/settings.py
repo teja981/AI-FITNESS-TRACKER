@@ -2,146 +2,199 @@ import os
 from pathlib import Path
 from decouple import config
 from dotenv import load_dotenv
-from pathlib import Path
 
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# --------------------------------------------------
+# BASE DIRECTORY
+# --------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables from .env file at the project root
-load_dotenv(os.path.join(BASE_DIR, '.env'))
+# Load .env
+load_dotenv(BASE_DIR / ".env")
 
-# ------------------ SECURITY ------------------
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY', default='your-very-insecure-default-key-change-this-in-production!')
+# --------------------------------------------------
+# SECURITY
+# --------------------------------------------------
+SECRET_KEY = config(
+    "SECRET_KEY",
+    default="django-insecure-change-this"
+)
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=True, cast=bool) # Cast to bool to interpret "False" as boolean False
+DEBUG = config("DEBUG", default=True, cast=bool)
 
-# Allowed hosts for your Django application.
-# *** SYNTAX FIX APPLIED HERE: Replaced non-breaking space after ['*'] ***
-ALLOWED_HOSTS = ['*']  # Consider changing this to something more specific for production.
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    ".ngrok-free.dev",
+]
 
-# ------------------ APPLICATIONS ------------------
+CSRF_TRUSTED_ORIGINS = [
+    "https://legal-lubricate-economy.ngrok-free.dev",
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "https://legal-lubricate-economy.ngrok-free.dev",
+]
+
+CORS_ALLOW_CREDENTIALS = True
+
+# --------------------------------------------------
+# APPLICATIONS
+# --------------------------------------------------
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'corsheaders',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles', # Essential for serving static files
-    'core',                       # Your core application
-    'django.contrib.humanize',    # Useful for human-readable numbers/dates
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "django.contrib.humanize",
+
+    "corsheaders",
+
+    "core",
 ]
 
-# ------------------ MIDDLEWARE ------------------
+# --------------------------------------------------
+# MIDDLEWARE
+# --------------------------------------------------
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'corsheaders.middleware.CorsMiddleware', # Add this after SecurityMiddleware
-    'django.middleware.security.SecurityMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+
+    "corsheaders.middleware.CorsMiddleware",
+
+    "django.contrib.sessions.middleware.SessionMiddleware",
+
+    "django.middleware.common.CommonMiddleware",
+
+    "django.middleware.csrf.CsrfViewMiddleware",
+
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+
+    "django.contrib.messages.middleware.MessageMiddleware",
+
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = 'fitness_tracker.urls' # Your project's main URL configuration
+# --------------------------------------------------
+# URLS
+# --------------------------------------------------
+ROOT_URLCONF = "fitness_tracker.urls"
 
-# ------------------ TEMPLATES ------------------
+WSGI_APPLICATION = "fitness_tracker.wsgi.application"
+
+# --------------------------------------------------
+# TEMPLATES
+# --------------------------------------------------
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        # DIRS specifies a list of directories where Django should look for template files
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],
-        # APP_DIRS tells Django to look for a 'templates' folder inside each installed app.
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+
+        "DIRS": [
+            BASE_DIR / "templates",
+        ],
+
+        "APP_DIRS": True,
+
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'fitness_tracker.wsgi.application'
-
-# ------------------ DATABASE ------------------
+# --------------------------------------------------
+# DATABASE
+# --------------------------------------------------
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
 }
 
-
-# ------------------ AUTHENTICATION ------------------
+# --------------------------------------------------
+# PASSWORD VALIDATION
+# --------------------------------------------------
 AUTH_PASSWORD_VALIDATORS = [
-    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
-    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+    },
+    {
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+    },
 ]
 
-LOGIN_URL = 'login' # URL for the login page
-LOGOUT_REDIRECT_URL = 'login' # Where to redirect after logout
+LOGIN_URL = "login"
+LOGOUT_REDIRECT_URL = "login"
 
-# ------------------ INTERNATIONALIZATION ------------------
-LANGUAGE_CODE = 'en-us'
-TIME_ZONE = 'Asia/Kolkata' # Set this to your local timezone
-USE_I18N = True # Enable Django's internationalization system
-USE_TZ = True # Enable timezone support
+# --------------------------------------------------
+# INTERNATIONALIZATION
+# --------------------------------------------------
+LANGUAGE_CODE = "en-us"
 
-# ------------------ STATIC FILES (CSS, JS, Images like workout GIFs, default profile pic) ------------------
-STATIC_URL = '/static/'
+TIME_ZONE = "Asia/Kolkata"
+
+USE_I18N = True
+
+USE_TZ = True
+
+# --------------------------------------------------
+# STATIC FILES
+# --------------------------------------------------
+STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'), # Your project-level static directory
-    os.path.join(BASE_DIR, 'core', 'static'), # Explicitly tell Django to look in core/static/
+    BASE_DIR / "static",
+    BASE_DIR / "core" / "static",
 ]
 
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# --------------------------------------------------
+# MEDIA FILES
+# --------------------------------------------------
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
-# ------------------ MEDIA FILES (User Uploaded Content like profile images) ------------------
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+# --------------------------------------------------
+# DEFAULT PRIMARY KEY
+# --------------------------------------------------
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# ------------------ DEFAULT PRIMARY KEY FIELD TYPE ------------------
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# --------------------------------------------------
+# EMAIL
+# --------------------------------------------------
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-# ------------------ EMAIL (if used) ------------------
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
-EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
-EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
-EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+DEFAULT_FROM_EMAIL = "no-reply@example.com"
 
-# Fallback email backend for local debugging
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-DEFAULT_FROM_EMAIL = 'no-reply@example.com'
+# --------------------------------------------------
+# TWILIO
+# --------------------------------------------------
+TWILIO_ACCOUNT_SID = config("TWILIO_ACCOUNT_SID")
 
+TWILIO_AUTH_TOKEN = config("TWILIO_AUTH_TOKEN")
 
-# ------------------ GEMINI API CONFIGURATION ------------------
-# 1. Gemini API key (from environment variable or keep as string during local testing)
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "YOUR_API_KEY_HERE")
+TWILIO_PHONE_NUMBER = config("TWILIO_PHONE_NUMBER")
 
-# 2. Gemini model ID (change if you use another model)
+# --------------------------------------------------
+# GEMINI
+# --------------------------------------------------
+GEMINI_API_KEY = config("GEMINI_API_KEY")
+
 GEMINI_MODEL_ID = "gemini-2.5-flash"
 
-# 3. Full API endpoint URL (do NOT include ?key= here)
-GEMINI_MODEL_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL_ID}:generateContent"
-
-# ------------------ TWILIO CONFIGURATION ------------------
-# *** HARDCODED VALUES USED TO OVERRIDE CONFIG() AND RESOLVE CONFLICTS ***
-TWILIO_ACCOUNT_SID = config("ACa69d18cb99152a5981b25be4ebc6217c")
-TWILIO_AUTH_TOKEN = config("Tc3cb8a0656db6f904cafe7c57e6caa87")
-TWILIO_PHONE_NUMBER = config("+17174705621")
-GEMINI_API_KEY=AQ.Ab8RN6Kcj13wfczS8WwvS8SPI0edWJV7MM0WlvUC-R2yAb3iAw
+GEMINI_MODEL_URL = (
+    f"https://generativelanguage.googleapis.com/v1beta/models/"
+    f"{GEMINI_MODEL_ID}:generateContent"
+)
