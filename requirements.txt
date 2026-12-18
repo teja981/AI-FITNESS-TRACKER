@@ -12,3 +12,7 @@ joblib==1.5.1
 scikit-learn==1.6.1
 tensorflow-cpu==2.20.0
 torch==2.2.2
+django-cors-headers==4.7.0
+djangorestframework==3.16.0
+django-crispy-forms==2.4
+django-cron==0.6.0

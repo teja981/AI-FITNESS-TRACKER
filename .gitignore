@@ -13,3 +13,7 @@ __pycache__/
 Thumbs.db
 .env
 db.sqlite3
+
+testenv/
+imports.txt
+requirements.full.txt
